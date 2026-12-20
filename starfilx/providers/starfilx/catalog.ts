@@ -2,11 +2,6 @@ export const catalog = [
   { title: "Latest", filter: "" },
   { title: "Hindi Dubbed", filter: "/hindi-dub-drama/" },
   { title: "K-Drama", filter: "/k-drama/" },
-  { title: "Chinese Dramas", filter: "/chinese-dramas/" },
-  { title: "Completed Dramas", filter: "/completed-dramas/" },
-  { title: "Ongoing", filter: "/ongoing/" },
-  { title: "Japanese Drama", filter: "/japanese-drama/" },
-  { title: "Thai Drama", filter: "/thai-drama/" },
 ];
 
 export const genres = [

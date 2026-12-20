@@ -1,5 +1,5 @@
 import { Post, ProviderContext } from "../types";
-import { BASE, absolute, cleanTitle } from "./common";
+import { BASE, absolute, cleanTitle, proxyImg } from "./common";
 
 const catCache: Record<string, number> = {};
 
@@ -14,7 +14,8 @@ const fromApi = (items: any[], cheerio: any): Post[] =>
         p?.jetpack_featured_media_url ||
         "";
       const raw = cheerio.load(<p>${p?.title?.rendered || ""}</p>)("p").text();
-      return { title: cleanTitle(raw), link: p?.link || "", image: absolute(image) };
+      return { title: cleanTitle(raw), link: p?.link || "", image: proxyImg(absolute(image)) };
+      const image = proxyImg(absolute($("meta[property='og:image']").attr("content") || ""));
     })
     .filter((p: Post) => p.title && p.link);
 

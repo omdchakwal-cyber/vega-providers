@@ -1,6 +1,28 @@
 import { Post, ProviderContext } from "../types";
 import { BASE, absolute, cleanTitle } from "./common";
 
+const pickImage = ($: any, a: any): string => {
+  let node = a;
+  for (let i = 0; i < 6; i++) {
+    node = node.parent();
+    if (!node || !node.length) break;
+    const img = node.find("img").first();
+    if (img.length) {
+      const srcset = (img.attr("srcset") || "").split(",")[0].trim().split(" ")[0];
+      const candidates = [
+        img.attr("data-src"),
+        img.attr("data-lazy-src"),
+        img.attr("data-original"),
+        srcset,
+        img.attr("src"),
+      ];
+      const good = candidates.find((c) => c && !c.startsWith("data:"));
+      if (good) return good;
+    }
+  }
+  return "";
+};
+
 const parseList = ($: any): Post[] => {
   const posts: Post[] = [];
   const seen = new Set<string>();
@@ -11,10 +33,8 @@ const parseList = ($: any): Post[] => {
     if (!link.startsWith(BASE) || !title || seen.has(link)) return;
     if (/\/(page|category|author|tag|feed)\//.test(link)) return;
     if (link.replace(/\/$/, "") === BASE) return;
-    let img = a.closest("li, article, .post, div").find("img").first();
-    const src = img.attr("data-src") || img.attr("data-lazy-src") || img.attr("src") || "";
     seen.add(link);
-    posts.push({ title, link, image: absolute(src) });
+    posts.push({ title, link, image: absolute(pickImage($, a)) });
   });
   return posts;
 };
